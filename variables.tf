@@ -6,12 +6,17 @@ Required:
     - resource_group_name
 Optional:
     - zones
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
     name                = string
     resource_group_name = string
     zones               = optional(set(string))
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
